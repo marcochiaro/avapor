@@ -57,6 +57,7 @@ export default async function handler(req, res) {
     // Validacion basica de campos
     const nombre = String(body.nombre || '').trim();
     const email = String(body.email || '').trim();
+    const telefono = String(body.telefono || '').trim(); // opcional
     const tipo = String(body.tipo || '').trim();
     const mensaje = String(body.mensaje || '').trim();
 
@@ -69,6 +70,9 @@ export default async function handler(req, res) {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         return res.status(400).json({ error: 'Email invalido' });
     }
+    if (telefono && !/^[0-9+()\-\s.]{6,30}$/.test(telefono)) {
+        return res.status(400).json({ error: 'Telefono invalido' });
+    }
 
     // Reenviar a Formspree
     try {
@@ -78,6 +82,7 @@ export default async function handler(req, res) {
             body: JSON.stringify({
                 nombre,
                 email,
+                ...(telefono && { telefono }),
                 tipo,
                 mensaje,
                 _subject: 'Sugerencia desde la web de Avapor',
