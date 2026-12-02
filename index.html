@@ -1007,7 +1007,12 @@
             color: var(--violet-deep);
             letter-spacing: 0.02em;
         }
-        
+
+        .form-group .label-optional {
+            font-weight: 400;
+            color: var(--ink-soft);
+        }
+
         .form-group input,
         .form-group textarea,
         .form-group select {
@@ -1947,6 +1952,10 @@
                 <div class="form-group">
                     <label for="form-email">Email de contacto</label>
                     <input type="email" id="form-email" name="email" required placeholder="tucorreo@email.com">
+                </div>
+                <div class="form-group">
+                    <label for="form-telefono">Teléfono <span class="label-optional">(opcional)</span></label>
+                    <input type="tel" id="form-telefono" name="telefono" autocomplete="tel" maxlength="30" pattern="[0-9+\(\)\-\s.]{6,30}" title="Solo números, espacios y los signos + - ( )" placeholder="Ej: 341 555-1234">
                 </div>
                 <div class="form-group">
                     <label for="form-tipo">Tipo de mensaje</label>
